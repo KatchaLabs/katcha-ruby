@@ -23,7 +23,7 @@ module Katcha
         req.body = data.to_json
       end
 
-      response.status == 200 && validate(response.body)
+      response.status == 200 && !response.body.to_s.empty? && validate(response.body)
     rescue URI::InvalidURIError, Faraday::Error, JSON::ParserError
       false
     end
@@ -39,7 +39,7 @@ module Katcha
 
     # Print captcha HTML tag
     def display
-      "<div class='katcha' data-site-key='#{@site_key}'></div>"
+      "<div class='katcha' data-site-key='#{CGI.escapeHTML(@site_key.to_s)}'></div>"
     end
 
     # Print API script tag
